@@ -7,7 +7,8 @@
     <meta name="description" content="中煌环保积极响应国家号召，顺应环境保护发展大趋势，努力打造全生态化绿色环境修复企业的行业标杆">
     <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- 加载动画 -->
@@ -34,8 +35,17 @@
                 <li><a href="#contact">联系我们</a></li>
             </ul>
             <div class="nav-right">
+                <button class="theme-toggle" id="themeToggle" aria-label="切换主题">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
                 <a href="#" class="lang-switch">EN</a>
-                <button class="hamburger" id="hamburger">
+                <button class="hamburger" id="hamburger" aria-label="菜单">
                     <span></span>
                     <span></span>
                     <span></span>
@@ -47,13 +57,29 @@
     <!-- 首屏英雄区 -->
     <section id="home" class="hero">
         <div class="hero-bg">
+            <!-- 科技感网格背景 -->
+            <div class="tech-grid"></div>
+            <!-- 科技感线条 -->
+            <div class="tech-lines">
+                <div class="tech-line"></div>
+                <div class="tech-line"></div>
+                <div class="tech-line"></div>
+                <div class="tech-line"></div>
+            </div>
+            <!-- 科技感六边形 -->
+            <div class="hex-grid">
+                <div class="hexagon"></div>
+                <div class="hexagon"></div>
+                <div class="hexagon"></div>
+            </div>
             <canvas id="particleCanvas"></canvas>
             <div class="hero-overlay"></div>
         </div>
         <div class="hero-content">
             <div class="hero-badge">
+                <span class="badge-icon">⚡</span>
                 <span class="badge-line"></span>
-                <span class="badge-text">ECO-FRIENDLY</span>
+                <span class="badge-text">ECO-TECH</span>
             </div>
             <h1 class="hero-title">
                 <span class="title-cn">中国以废治废的大生态链缔造者</span>
@@ -66,9 +92,9 @@
             <div class="hero-btns">
                 <a href="#technology" class="btn btn-primary">
                     <span>了解更多</span>
-                    <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
-                <a href="#contact" class="btn btn-outline">
+                <a href="#contact" class="btn btn-accent">
                     <span>联系我们</span>
                 </a>
             </div>
@@ -87,9 +113,10 @@
             <div class="stats-grid">
                 <div class="stat-item">
                     <div class="stat-icon">
-                        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <circle cx="32" cy="32" r="28"/>
-                            <path d="M32 12v40M12 32h40"/>
+                        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="32" cy="32" r="26" stroke-dasharray="4 2"/>
+                            <path d="M32 10v44M10 32h44"/>
+                            <circle cx="32" cy="32" r="8" fill="currentColor" opacity="0.3"/>
                         </svg>
                     </div>
                     <div class="stat-number" data-target="50">0</div>
@@ -98,9 +125,10 @@
                 </div>
                 <div class="stat-item">
                     <div class="stat-icon">
-                        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <rect x="8" y="16" width="48" height="32" rx="4"/>
-                            <circle cx="32" cy="32" r="8"/>
+                        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="10" y="18" width="44" height="28" rx="6" stroke-dasharray="4 2"/>
+                            <circle cx="32" cy="32" r="10" fill="currentColor" opacity="0.3"/>
+                            <path d="M22 32h20"/>
                         </svg>
                     </div>
                     <div class="stat-number" data-target="15">0</div>
@@ -109,9 +137,11 @@
                 </div>
                 <div class="stat-item">
                     <div class="stat-icon">
-                        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M32 8L8 24v24l24 16 24-16V24L32 8z"/>
-                            <path d="M32 24v32"/>
+                        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M32 6L6 22v20l26 16 26-16V22L32 6z"/>
+                            <path d="M32 22v36"/>
+                            <path d="M6 22l26 16 26-16" stroke-dasharray="4 2"/>
+                            <circle cx="32" cy="32" r="6" fill="currentColor" opacity="0.3"/>
                         </svg>
                     </div>
                     <div class="stat-number" data-target="100">0</div>
@@ -120,9 +150,10 @@
                 </div>
                 <div class="stat-item">
                     <div class="stat-icon">
-                        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <circle cx="32" cy="32" r="28"/>
-                            <path d="M32 12v20l14 8"/>
+                        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="32" cy="32" r="26" stroke-dasharray="4 2"/>
+                            <path d="M32 10v22l16 10"/>
+                            <circle cx="32" cy="32" r="4" fill="currentColor" opacity="0.3"/>
                         </svg>
                     </div>
                     <div class="stat-number" data-target="15">0</div>
@@ -498,7 +529,7 @@
                         <div class="form-group">
                             <textarea placeholder="请描述您的需求..." rows="4"></textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-block">提交咨询</button>
+                        <button type="submit" class="btn btn-accent btn-block">提交咨询</button>
                     </form>
                 </div>
             </div>
@@ -507,6 +538,40 @@
 
     <!-- 页脚 -->
     <footer class="footer">
+        <!-- 科技感地球背景 -->
+        <div class="earth-container">
+            <div class="earth">
+                <div class="earth-glow"></div>
+                <div class="earth-core">
+                    <div class="earth-sphere"></div>
+                    <div class="earth-lines">
+                        <div class="latitude" style="--i:0"></div>
+                        <div class="latitude" style="--i:1"></div>
+                        <div class="latitude" style="--i:2"></div>
+                        <div class="latitude" style="--i:3"></div>
+                        <div class="latitude" style="--i:4"></div>
+                    </div>
+                    <div class="earth-longitudes">
+                        <div class="longitude"></div>
+                        <div class="longitude"></div>
+                        <div class="longitude"></div>
+                        <div class="longitude"></div>
+                        <div class="longitude"></div>
+                        <div class="longitude"></div>
+                    </div>
+                </div>
+                <div class="earth-ring ring-1"></div>
+                <div class="earth-ring ring-2"></div>
+                <div class="earth-ring ring-3"></div>
+            </div>
+            <!-- 科技感连接点 -->
+            <div class="earth-nodes">
+                <div class="node" style="--x: 80%; --y: 20%; --delay: 0s;"></div>
+                <div class="node" style="--x: 20%; --y: 30%; --delay: 0.5s;"></div>
+                <div class="node" style="--x: 70%; --y: 60%; --delay: 1s;"></div>
+                <div class="node" style="--x: 30%; --y: 70%; --delay: 1.5s;"></div>
+            </div>
+        </div>
         <div class="container">
             <div class="footer-main">
                 <div class="footer-brand">

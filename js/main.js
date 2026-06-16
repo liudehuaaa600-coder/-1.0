@@ -1,8 +1,40 @@
 // ============================================
-// 中煌环保 - 交互脚本
+// 中煌环保 - 交互脚本 v2.0
+// Design System: Organic Biophilic
 // ============================================
 
 document.addEventListener('DOMContentLoaded', function() {
+
+  // ===== 主题切换 =====
+  const themeToggle = document.getElementById('themeToggle');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+  const savedTheme = localStorage.getItem('theme');
+
+  // 初始化主题
+  function initTheme() {
+    if (savedTheme) {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    } else if (prefersDark.matches) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  }
+  initTheme();
+
+  // 切换主题
+  themeToggle.addEventListener('click', function() {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+  });
+
+  // 监听系统主题变化
+  prefersDark.addEventListener('change', function(e) {
+    if (!savedTheme) {
+      document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+    }
+  });
 
   // ===== 加载动画 =====
   const loader = document.getElementById('loader');
@@ -31,11 +63,12 @@ document.addEventListener('DOMContentLoaded', function() {
       reset() {
         this.x = Math.random() * canvas.width;
         this.y = Math.random() * canvas.height;
-        this.size = Math.random() * 2 + 0.5;
+        this.size = Math.random() * 3 + 1;
         this.speedX = (Math.random() - 0.5) * 0.5;
         this.speedY = (Math.random() - 0.5) * 0.5;
-        this.opacity = Math.random() * 0.5 + 0.1;
-        this.color = Math.random() > 0.7 ? '#f39c12' : '#00d4ff';
+        this.opacity = Math.random() * 0.4 + 0.1;
+        // 使用主题色粒子
+        this.color = Math.random() > 0.5 ? '#0891B2' : '#22C55E';
       }
       update() {
         this.x += this.speedX;
@@ -66,7 +99,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function initParticles() {
       particles = [];
-      const count = Math.min(100, Math.floor((canvas.width * canvas.height) / 15000));
+      const count = Math.min(80, Math.floor((canvas.width * canvas.height) / 15000));
       for (let i = 0; i < count; i++) {
         particles.push(new Particle());
       }
@@ -79,11 +112,11 @@ document.addEventListener('DOMContentLoaded', function() {
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 120) {
+          if (dist < 100) {
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(243, 156, 18, ${0.1 * (1 - dist / 120)})`;
+            ctx.strokeStyle = `rgba(8, 145, 178, ${0.15 * (1 - dist / 100)})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
@@ -141,7 +174,7 @@ document.addEventListener('DOMContentLoaded', function() {
       e.preventDefault();
       const target = document.querySelector(this.getAttribute('href'));
       if (target) {
-        const headerOffset = 80;
+        const headerOffset = 100;
         const elementPosition = target.getBoundingClientRect().top;
         const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
 
@@ -195,7 +228,7 @@ document.addEventListener('DOMContentLoaded', function() {
       if (entry.isIntersecting) {
         setTimeout(() => {
           entry.target.classList.add('reveal', 'visible');
-        }, index * 100);
+        }, index * 80);
         revealObserver.unobserve(entry.target);
       }
     });
@@ -236,14 +269,14 @@ document.addEventListener('DOMContentLoaded', function() {
       // 按钮动画
       const btn = this.querySelector('button[type="submit"]');
       const originalText = btn.innerHTML;
-      btn.innerHTML = '<span>提交成功！</span>';
-      btn.style.background = 'linear-gradient(135deg, #27ae60, #2ecc71)';
+      btn.innerHTML = '<span>✓ 提交成功！</span>';
+      btn.style.background = 'linear-gradient(135deg, #22C55E, #10B981)';
 
       setTimeout(() => {
         btn.innerHTML = originalText;
         btn.style.background = '';
         contactForm.reset();
-      }, 2000);
+      }, 2500);
     });
   }
 
@@ -266,8 +299,8 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 
   // ===== 控制台欢迎信息 =====
-  console.log('%c中煌环保科技有限公司', 'font-size: 24px; font-weight: bold; color: #f39c12;');
-  console.log('%c中国以废治废的大生态链缔造者', 'font-size: 14px; color: #7a7a9a;');
-  console.log('%c欢迎访问我们的网站！', 'font-size: 12px; color: #00d4ff;');
+  console.log('%c🌿 中煌环保科技有限公司', 'font-size: 24px; font-weight: bold; color: #0891B2;');
+  console.log('%c♻️ 中国以废治废的大生态链缔造者', 'font-size: 14px; color: #22C55E;');
+  console.log('%c💚 欢迎访问我们的网站！', 'font-size: 12px; color: #64748B;');
 
 });
