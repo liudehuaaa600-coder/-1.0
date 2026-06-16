@@ -3,48 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>中煌环保科技有限公司 - 中国以废治废的大生态链缔造者</title>
-    <meta name="description" content="中煌环保积极响应国家号召，顺应环境保护发展大趋势，努力打造全生态化绿色环境修复企业的行业标杆">
+    <title>中煌环保科技 | ZHONGHUANG ECO-TECH</title>
+    <meta name="description" content="中煌环保 - 中国以废治废的大生态链缔造者">
     <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Fira+Code:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- 加载动画 -->
+    <div class="scanline-overlay"></div>
+
+    <!-- Loading Screen -->
     <div class="loader" id="loader">
         <div class="loader-inner">
-            <div class="loader-logo">中</div>
+            <div class="loader-terminal">
+                <span class="term-line"><span class="prompt">[SYS]</span> <span class="cmd">INITIALIZING ZHONGHUANG SYSTEM...</span></span>
+                <span class="term-line"><span class="prompt">[SYS]</span> <span class="cmd">LOADING ECO-TECH MODULES...</span></span>
+                <span class="term-line"><span class="prompt">[SYS]</span> <span class="cmd">ESTABLISHING SECURE CONNECTION...</span></span>
+                <span class="term-line"><span class="prompt">[SYS]</span> <span class="cmd">SYSTEM READY <span class="blink">█</span></span></span>
+            </div>
             <div class="loader-bar"><span></span></div>
         </div>
     </div>
 
-    <!-- 导航栏 -->
+    <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="container">
             <a href="#" class="logo">
-                <span class="logo-icon">中</span>
-                <span class="logo-text">中煌环保</span>
+                <span class="logo-icon">ZH</span>
+                <span class="logo-text">中煌<span>环保</span></span>
             </a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#home" class="active">首页</a></li>
-                <li><a href="#about">关于我们</a></li>
-                <li><a href="#technology">核心设备技术</a></li>
-                <li><a href="#projects">项目案例</a></li>
-                <li><a href="#news">企业资讯</a></li>
-                <li><a href="#contact">联系我们</a></li>
+                <li><a href="#about">关于</a></li>
+                <li><a href="#technology">核心技术</a></li>
+                <li><a href="#projects">项目</a></li>
+                <li><a href="#news">资讯</a></li>
+                <li><a href="#contact">联系</a></li>
             </ul>
             <div class="nav-right">
-                <button class="theme-toggle" id="themeToggle" aria-label="切换主题">
-                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="5"/>
-                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
-                    </svg>
-                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                    </svg>
-                </button>
-                <a href="#" class="lang-switch">EN</a>
+                <a href="#" class="lang-switch">[EN]</a>
                 <button class="hamburger" id="hamburger" aria-label="菜单">
                     <span></span>
                     <span></span>
@@ -54,44 +52,55 @@
         </div>
     </nav>
 
-    <!-- 首屏英雄区 -->
+    <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="hero-bg">
-            <!-- 科技感网格背景 -->
             <div class="tech-grid"></div>
-            <!-- 科技感线条 -->
             <div class="tech-lines">
                 <div class="tech-line"></div>
                 <div class="tech-line"></div>
                 <div class="tech-line"></div>
                 <div class="tech-line"></div>
-            </div>
-            <!-- 科技感六边形 -->
-            <div class="hex-grid">
-                <div class="hexagon"></div>
-                <div class="hexagon"></div>
-                <div class="hexagon"></div>
+                <div class="tech-line"></div>
             </div>
             <canvas id="particleCanvas"></canvas>
             <div class="hero-overlay"></div>
         </div>
+
+        <!-- HUD Corner Brackets -->
+        <div class="hud-corners">
+            <div class="hud-corner tl"></div>
+            <div class="hud-corner tr"></div>
+            <div class="hud-corner bl"></div>
+            <div class="hud-corner br"></div>
+        </div>
+
+        <!-- HUD Data Readout -->
+        <div class="hud-data" id="hudData">
+            <span class="data-line">STATUS: <span class="val">ONLINE</span></span>
+            <span class="data-line">SECTOR: <span class="val">ECO-TECH</span></span>
+            <span class="data-line">SIGNAL: <span class="val" id="signalVal">--</span></span>
+            <span class="data-line">UPTIME: <span class="val" id="uptimeVal">00:00:00</span></span>
+        </div>
+
         <div class="hero-content">
             <div class="hero-badge">
-                <span class="badge-icon">⚡</span>
+                <span class="badge-dot"></span>
                 <span class="badge-line"></span>
-                <span class="badge-text">ECO-TECH</span>
+                <span class="badge-text">ECO-TECH // INDUSTRIAL</span>
             </div>
             <h1 class="hero-title">
-                <span class="title-cn">中国以废治废的大生态链缔造者</span>
+                <span class="title-cn"><span class="title-accent">以废治废</span> 大生态链</span>
+                <span class="title-cn" style="font-size:28px; margin-top: -8px;">缔造者</span>
                 <span class="title-en">THE FOUNDER OF LARGE ECOLOGICAL CHAIN OF WASTE MANAGEMENT</span>
             </h1>
             <p class="hero-desc">
                 中煌环保积极响应国家号召，顺应环境保护发展大趋势，努力打造全生态化绿色环境修复企业的行业标杆，
-                践行习主席提出的"绿水青山就是金山银山"的环保战略理念，做中国以废治废的大生态链缔造者。
+                践行"绿水青山就是金山银山"的环保战略理念。
             </p>
             <div class="hero-btns">
                 <a href="#technology" class="btn btn-primary">
-                    <span>了解更多</span>
+                    <span>探索技术</span>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
                 <a href="#contact" class="btn btn-accent">
@@ -100,76 +109,45 @@
             </div>
         </div>
         <div class="scroll-indicator">
-            <div class="mouse">
-                <div class="wheel"></div>
-            </div>
-            <span>向下滚动</span>
+            <div class="scroll-line"></div>
+            <span>SCROLL ▼</span>
         </div>
     </section>
 
-    <!-- 数据统计 -->
+    <!-- Stats Section -->
     <section class="stats">
         <div class="container">
             <div class="stats-grid">
                 <div class="stat-item">
-                    <div class="stat-icon">
-                        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="32" cy="32" r="26" stroke-dasharray="4 2"/>
-                            <path d="M32 10v44M10 32h44"/>
-                            <circle cx="32" cy="32" r="8" fill="currentColor" opacity="0.3"/>
-                        </svg>
-                    </div>
                     <div class="stat-number" data-target="50">0</div>
                     <div class="stat-unit">万吨/年</div>
-                    <div class="stat-label">秸秆处理能力</div>
+                    <div class="stat-label">STRAW PROCESSING</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-icon">
-                        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="10" y="18" width="44" height="28" rx="6" stroke-dasharray="4 2"/>
-                            <circle cx="32" cy="32" r="10" fill="currentColor" opacity="0.3"/>
-                            <path d="M22 32h20"/>
-                        </svg>
-                    </div>
                     <div class="stat-number" data-target="15">0</div>
                     <div class="stat-unit">万吨/年</div>
-                    <div class="stat-label">炭化料产量</div>
+                    <div class="stat-label">CARBONIZED OUTPUT</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-icon">
-                        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M32 6L6 22v20l26 16 26-16V22L32 6z"/>
-                            <path d="M32 22v36"/>
-                            <path d="M6 22l26 16 26-16" stroke-dasharray="4 2"/>
-                            <circle cx="32" cy="32" r="6" fill="currentColor" opacity="0.3"/>
-                        </svg>
-                    </div>
                     <div class="stat-number" data-target="100">0</div>
                     <div class="stat-unit">+</div>
-                    <div class="stat-label">成功案例</div>
+                    <div class="stat-label">PROJECT CASES</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-icon">
-                        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="32" cy="32" r="26" stroke-dasharray="4 2"/>
-                            <path d="M32 10v22l16 10"/>
-                            <circle cx="32" cy="32" r="4" fill="currentColor" opacity="0.3"/>
-                        </svg>
-                    </div>
                     <div class="stat-number" data-target="15">0</div>
                     <div class="stat-unit">年</div>
-                    <div class="stat-label">行业经验</div>
+                    <div class="stat-label">INDUSTRY EXPERIENCE</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 关于我们 -->
+    <!-- About Section -->
     <section id="about" class="about section">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">ABOUT US</span>
-                <h2 class="section-title">关于我们</h2>
+                <span class="section-tag">ABOUT</span>
+                <h2 class="section-title">关于中煌</h2>
                 <div class="section-line"></div>
             </div>
             <div class="about-content">
@@ -180,10 +158,10 @@
                     <div class="about-features">
                         <div class="feature-item">
                             <div class="feature-icon">
-                                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M24 4L4 14v20l20 10 20-10V14L24 4z"/>
-                                    <path d="M24 24v20"/>
-                                    <path d="M4 14l20 10 20-10"/>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                    <path d="M2 17l10 5 10-5"/>
+                                    <path d="M2 12l10 5 10-5"/>
                                 </svg>
                             </div>
                             <div class="feature-info">
@@ -193,10 +171,10 @@
                         </div>
                         <div class="feature-item">
                             <div class="feature-icon">
-                                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
-                                    <circle cx="24" cy="24" r="20"/>
-                                    <path d="M24 14v20"/>
-                                    <path d="M14 24h20"/>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M12 6v12"/>
+                                    <path d="M6 12h12"/>
                                 </svg>
                             </div>
                             <div class="feature-info">
@@ -206,9 +184,8 @@
                         </div>
                         <div class="feature-item">
                             <div class="feature-icon">
-                                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M4 40l8-8 8 8 16-16 8 8"/>
-                                    <path d="M32 24h12v12"/>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
                                 </svg>
                             </div>
                             <div class="feature-info">
@@ -221,9 +198,9 @@
                 <div class="about-visual">
                     <div class="visual-box">
                         <div class="visual-inner">
-                            <div class="visual-circle"></div>
-                            <div class="visual-circle"></div>
-                            <div class="visual-circle"></div>
+                            <div class="visual-ring"></div>
+                            <div class="visual-ring"></div>
+                            <div class="visual-ring"></div>
                             <span class="visual-text">ZH</span>
                         </div>
                     </div>
@@ -244,7 +221,7 @@
         </div>
     </section>
 
-    <!-- 核心设备技术 -->
+    <!-- Technology Section -->
     <section id="technology" class="technology section">
         <div class="container">
             <div class="section-header">
@@ -325,7 +302,7 @@
         </div>
     </section>
 
-    <!-- 项目案例 -->
+    <!-- Projects Section -->
     <section id="projects" class="projects section">
         <div class="container">
             <div class="section-header">
@@ -338,21 +315,22 @@
                     <div class="project-image">
                         <div class="project-placeholder">
                             <svg viewBox="0 0 100 80" fill="none">
-                                <rect width="100" height="80" fill="#1a1a2e"/>
-                                <circle cx="50" cy="30" r="15" stroke="#f39c12" stroke-width="2"/>
-                                <path d="M30 60 L50 40 L70 60" stroke="#f39c12" stroke-width="2"/>
+                                <rect width="100" height="80" fill="#060A12"/>
+                                <circle cx="50" cy="30" r="15" stroke="#00D4AA" stroke-width="1.5"/>
+                                <path d="M30 60 L50 40 L70 60" stroke="#00D4AA" stroke-width="1.5"/>
+                                <rect x="35" y="10" width="30" height="2" fill="#00D4AA" opacity="0.3"/>
                             </svg>
                         </div>
                         <div class="project-overlay">
-                            <span class="project-tag">标杆项目</span>
+                            <span class="project-tag">// 标杆项目</span>
                         </div>
                     </div>
                     <div class="project-info">
                         <h3>亳州年产50万吨生物质炭化项目</h3>
                         <p>总投资2.2亿元，年产炭化料15万吨，年处理秸秆50万吨，是安徽省重点环保项目。</p>
                         <div class="project-meta">
-                            <span>安徽亳州</span>
-                            <span>2024年</span>
+                            <span>// ANHUI BOZHOU</span>
+                            <span>// 2024</span>
                         </div>
                     </div>
                 </div>
@@ -360,8 +338,9 @@
                     <div class="project-image">
                         <div class="project-placeholder">
                             <svg viewBox="0 0 100 80" fill="none">
-                                <rect width="100" height="80" fill="#1a1a2e"/>
-                                <rect x="30" y="20" width="40" height="40" stroke="#f39c12" stroke-width="2"/>
+                                <rect width="100" height="80" fill="#060A12"/>
+                                <rect x="30" y="20" width="40" height="40" stroke="#00D4AA" stroke-width="1.5"/>
+                                <line x1="50" y1="20" x2="50" y2="60" stroke="#00D4AA" stroke-width="0.5" opacity="0.3"/>
                             </svg>
                         </div>
                     </div>
@@ -369,8 +348,8 @@
                         <h3>阜阳秸秆综合利用示范项目</h3>
                         <p>年处理秸秆20万吨，生产炭化料及生物质燃料。</p>
                         <div class="project-meta">
-                            <span>安徽阜阳</span>
-                            <span>2023年</span>
+                            <span>// ANHUI FUYANG</span>
+                            <span>// 2023</span>
                         </div>
                     </div>
                 </div>
@@ -378,8 +357,9 @@
                     <div class="project-image">
                         <div class="project-placeholder">
                             <svg viewBox="0 0 100 80" fill="none">
-                                <rect width="100" height="80" fill="#1a1a2e"/>
-                                <path d="M30 60 L50 25 L70 60" stroke="#f39c12" stroke-width="2"/>
+                                <rect width="100" height="80" fill="#060A12"/>
+                                <path d="M30 60 L50 25 L70 60" stroke="#00D4AA" stroke-width="1.5"/>
+                                <circle cx="50" cy="25" r="3" fill="#00D4AA" opacity="0.5"/>
                             </svg>
                         </div>
                     </div>
@@ -387,8 +367,8 @@
                         <h3>淮北生物质能源项目</h3>
                         <p>年处理农业废弃物15万吨，生产生物质燃料颗粒。</p>
                         <div class="project-meta">
-                            <span>安徽淮北</span>
-                            <span>2022年</span>
+                            <span>// ANHUI HUAIBEI</span>
+                            <span>// 2022</span>
                         </div>
                     </div>
                 </div>
@@ -396,7 +376,7 @@
         </div>
     </section>
 
-    <!-- 企业资讯 -->
+    <!-- News Section -->
     <section id="news" class="news section">
         <div class="container">
             <div class="section-header">
@@ -413,7 +393,7 @@
                     <div class="news-content">
                         <h3>中煌环保入选安徽省绿色工厂名单</h3>
                         <p>近日，安徽省工信厅公布2024年度省级绿色工厂名单，中煌环保科技有限公司成功入选...</p>
-                        <a href="#" class="news-link">阅读全文 →</a>
+                        <a href="#" class="news-link">READ MORE →</a>
                     </div>
                 </div>
                 <div class="news-card">
@@ -424,7 +404,7 @@
                     <div class="news-content">
                         <h3>公司与安徽农业大学签署产学研合作协议</h3>
                         <p>双方将在生物质资源化利用领域开展深度合作...</p>
-                        <a href="#" class="news-link">阅读全文 →</a>
+                        <a href="#" class="news-link">READ MORE →</a>
                     </div>
                 </div>
                 <div class="news-card">
@@ -435,14 +415,14 @@
                     <div class="news-content">
                         <h3>亳州炭化项目顺利通过环保验收</h3>
                         <p>项目各项指标均达到或优于国家标准要求...</p>
-                        <a href="#" class="news-link">阅读全文 →</a>
+                        <a href="#" class="news-link">READ MORE →</a>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 合作伙伴 -->
+    <!-- Partners Section -->
     <section class="partners section">
         <div class="container">
             <div class="section-header">
@@ -463,11 +443,11 @@
         </div>
     </section>
 
-    <!-- 联系我们 -->
+    <!-- Contact Section -->
     <section id="contact" class="contact section">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">CONTACT US</span>
+                <span class="section-tag">CONTACT</span>
                 <h2 class="section-title">联系我们</h2>
                 <div class="section-line"></div>
             </div>
@@ -484,7 +464,7 @@
                                 </svg>
                             </div>
                             <div class="contact-text">
-                                <span class="label">公司地址</span>
+                                <span class="label">// ADDRESS</span>
                                 <span class="value">安徽省亳州市经济开发区魏武大道1666号</span>
                             </div>
                         </div>
@@ -495,7 +475,7 @@
                                 </svg>
                             </div>
                             <div class="contact-text">
-                                <span class="label">联系电话</span>
+                                <span class="label">// PHONE</span>
                                 <span class="value">0558-5567-888 / 400-888-6688</span>
                             </div>
                         </div>
@@ -507,7 +487,7 @@
                                 </svg>
                             </div>
                             <div class="contact-text">
-                                <span class="label">电子邮箱</span>
+                                <span class="label">// EMAIL</span>
                                 <span class="value">contact@zhonghuan.com</span>
                             </div>
                         </div>
@@ -517,28 +497,27 @@
                     <form id="contactForm">
                         <div class="form-row">
                             <div class="form-group">
-                                <input type="text" placeholder="您的姓名 *" required>
+                                <input type="text" placeholder="[ 您的姓名 ] *" required>
                             </div>
                             <div class="form-group">
-                                <input type="tel" placeholder="联系电话 *" required>
+                                <input type="tel" placeholder="[ 联系电话 ] *" required>
                             </div>
                         </div>
                         <div class="form-group">
-                            <input type="email" placeholder="电子邮箱">
+                            <input type="email" placeholder="[ 电子邮箱 ]">
                         </div>
                         <div class="form-group">
-                            <textarea placeholder="请描述您的需求..." rows="4"></textarea>
+                            <textarea placeholder="[ 请描述您的需求... ]" rows="4"></textarea>
                         </div>
-                        <button type="submit" class="btn btn-accent btn-block">提交咨询</button>
+                        <button type="submit" class="btn btn-accent btn-block">发送咨询</button>
                     </form>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 页脚 -->
+    <!-- Footer -->
     <footer class="footer">
-        <!-- 科技感地球背景 -->
         <div class="earth-container">
             <div class="earth">
                 <div class="earth-glow"></div>
@@ -564,7 +543,6 @@
                 <div class="earth-ring ring-2"></div>
                 <div class="earth-ring ring-3"></div>
             </div>
-            <!-- 科技感连接点 -->
             <div class="earth-nodes">
                 <div class="node" style="--x: 80%; --y: 20%; --delay: 0s;"></div>
                 <div class="node" style="--x: 20%; --y: 30%; --delay: 0.5s;"></div>
@@ -576,22 +554,22 @@
             <div class="footer-main">
                 <div class="footer-brand">
                     <div class="footer-logo">
-                        <span class="logo-icon">中</span>
-                        <span class="logo-text">中煌环保</span>
+                        <span class="logo-icon">ZH</span>
+                        <span class="logo-text">中煌<span>环保</span></span>
                     </div>
                     <p>中国以废治废的大生态链缔造者</p>
                 </div>
                 <div class="footer-links">
-                    <h4>快速导航</h4>
+                    <h4>导航</h4>
                     <ul>
-                        <li><a href="#about">关于我们</a></li>
-                        <li><a href="#technology">核心设备技术</a></li>
-                        <li><a href="#projects">项目案例</a></li>
-                        <li><a href="#contact">联系我们</a></li>
+                        <li><a href="#about">关于</a></li>
+                        <li><a href="#technology">核心技术</a></li>
+                        <li><a href="#projects">项目</a></li>
+                        <li><a href="#contact">联系</a></li>
                     </ul>
                 </div>
                 <div class="footer-links">
-                    <h4>产品服务</h4>
+                    <h4>产品</h4>
                     <ul>
                         <li><a href="#">连续式炭化设备</a></li>
                         <li><a href="#">滚筒式烘干设备</a></li>
@@ -607,12 +585,12 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 中煌环保科技有限公司 版权所有 | 皖ICP备XXXXXXXX号</p>
+                <p>© 2024 中煌环保科技有限公司 | 皖ICP备XXXXXXXX号</p>
             </div>
         </div>
     </footer>
 
-    <!-- 回到顶部 -->
+    <!-- Back to Top -->
     <button id="backToTop" class="back-to-top" aria-label="回到顶部">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="18 15 12 9 6 15"/>

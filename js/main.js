@@ -1,53 +1,45 @@
-// ============================================
-// 中煌环保 - 交互脚本 v2.0
-// Design System: Organic Biophilic
-// ============================================
-
 document.addEventListener('DOMContentLoaded', function() {
 
-  // ===== 主题切换 =====
-  const themeToggle = document.getElementById('themeToggle');
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-  const savedTheme = localStorage.getItem('theme');
-
-  // 初始化主题
-  function initTheme() {
-    if (savedTheme) {
-      document.documentElement.setAttribute('data-theme', savedTheme);
-    } else if (prefersDark.matches) {
-      document.documentElement.setAttribute('data-theme', 'dark');
-    }
-  }
-  initTheme();
-
-  // 切换主题
-  themeToggle.addEventListener('click', function() {
-    const currentTheme = document.documentElement.getAttribute('data-theme');
-    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-
-    document.documentElement.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
-  });
-
-  // 监听系统主题变化
-  prefersDark.addEventListener('change', function(e) {
-    if (!savedTheme) {
-      document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
-    }
-  });
-
-  // ===== 加载动画 =====
+  // ===== Loading Screen =====
   const loader = document.getElementById('loader');
-  setTimeout(() => {
-    loader.classList.add('hidden');
-  }, 1800);
+  const termLines = document.querySelectorAll('.term-line');
+  const loaderBar = document.querySelector('.loader-bar span');
 
-  // ===== 粒子背景 =====
+  function typeTerminal() {
+    termLines.forEach((line, i) => {
+      const text = line.querySelector('.cmd');
+      if (!text) return;
+      const original = text.textContent;
+      text.textContent = '';
+      setTimeout(() => {
+        let idx = 0;
+        const type = setInterval(() => {
+          text.textContent += original[idx];
+          idx++;
+          if (idx >= original.length) {
+            clearInterval(type);
+            if (i === termLines.length - 1) {
+              setTimeout(() => {
+                loader.classList.add('hidden');
+              }, 600);
+            }
+          }
+        }, 25 + Math.random() * 30);
+      }, i * 500);
+    });
+  }
+
+  if (loader) {
+    typeTerminal();
+  }
+
+  // ===== Particle System =====
   const canvas = document.getElementById('particleCanvas');
   if (canvas) {
     const ctx = canvas.getContext('2d');
     let particles = [];
     let mouse = { x: null, y: null };
+    let mouseTrail = [];
 
     function resizeCanvas() {
       canvas.width = window.innerWidth;
@@ -63,24 +55,27 @@ document.addEventListener('DOMContentLoaded', function() {
       reset() {
         this.x = Math.random() * canvas.width;
         this.y = Math.random() * canvas.height;
-        this.size = Math.random() * 3 + 1;
-        this.speedX = (Math.random() - 0.5) * 0.5;
-        this.speedY = (Math.random() - 0.5) * 0.5;
-        this.opacity = Math.random() * 0.4 + 0.1;
-        // 使用主题色粒子
-        this.color = Math.random() > 0.5 ? '#0891B2' : '#22C55E';
+        this.size = Math.random() * 2 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.4;
+        this.speedY = (Math.random() - 0.5) * 0.4;
+        this.opacity = Math.random() * 0.3 + 0.1;
+        this.color = Math.random() > 0.6 ? '#00D4AA' : '#0088FF';
+        this.pulse = Math.random() * Math.PI * 2;
+        this.pulseSpeed = 0.01 + Math.random() * 0.02;
       }
       update() {
-        this.x += this.speedX;
-        this.y += this.speedY;
+        this.pulse += this.pulseSpeed;
+        this.x += this.speedX + Math.sin(this.pulse) * 0.1;
+        this.y += this.speedY + Math.cos(this.pulse) * 0.1;
 
         if (mouse.x !== null) {
           const dx = mouse.x - this.x;
           const dy = mouse.y - this.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 150) {
-            this.x -= dx * 0.02;
-            this.y -= dy * 0.02;
+          if (dist < 120) {
+            const force = (120 - dist) / 120;
+            this.x -= dx * force * 0.015;
+            this.y -= dy * force * 0.015;
           }
         }
 
@@ -88,18 +83,23 @@ document.addEventListener('DOMContentLoaded', function() {
         if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
       }
       draw() {
+        const alpha = this.opacity * (0.6 + 0.4 * Math.sin(this.pulse));
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         ctx.fillStyle = this.color;
-        ctx.globalAlpha = this.opacity;
+        ctx.globalAlpha = alpha;
         ctx.fill();
+        ctx.shadowColor = this.color;
+        ctx.shadowBlur = 8;
+        ctx.fill();
+        ctx.shadowBlur = 0;
         ctx.globalAlpha = 1;
       }
     }
 
     function initParticles() {
       particles = [];
-      const count = Math.min(80, Math.floor((canvas.width * canvas.height) / 15000));
+      const count = Math.min(60, Math.floor((canvas.width * canvas.height) / 20000));
       for (let i = 0; i < count; i++) {
         particles.push(new Particle());
       }
@@ -112,11 +112,11 @@ document.addEventListener('DOMContentLoaded', function() {
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 100) {
+          if (dist < 120) {
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(8, 145, 178, ${0.15 * (1 - dist / 100)})`;
+            ctx.strokeStyle = `rgba(0, 212, 170, ${0.08 * (1 - dist / 120)})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
@@ -145,9 +145,30 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // ===== 导航栏滚动效果 =====
+  // ===== HUD Data Readout =====
+  const signalVal = document.getElementById('signalVal');
+  const uptimeVal = document.getElementById('uptimeVal');
+  let startTime = Date.now();
+
+  function updateHUD() {
+    if (signalVal) {
+      const signal = Math.floor(Math.random() * 20 + 85);
+      signalVal.textContent = signal + '%';
+    }
+    if (uptimeVal) {
+      const elapsed = Math.floor((Date.now() - startTime) / 1000);
+      const h = String(Math.floor(elapsed / 3600)).padStart(2, '0');
+      const m = String(Math.floor((elapsed % 3600) / 60)).padStart(2, '0');
+      const s = String(elapsed % 60).padStart(2, '0');
+      uptimeVal.textContent = `${h}:${m}:${s}`;
+    }
+  }
+
+  setInterval(updateHUD, 1000);
+  updateHUD();
+
+  // ===== Navbar Scroll =====
   const navbar = document.getElementById('navbar');
-  let lastScrollY = 0;
 
   window.addEventListener('scroll', function() {
     const currentScrollY = window.scrollY;
@@ -156,10 +177,9 @@ document.addEventListener('DOMContentLoaded', function() {
     } else {
       navbar.classList.remove('scrolled');
     }
-    lastScrollY = currentScrollY;
   });
 
-  // ===== 移动端菜单 =====
+  // ===== Mobile Menu =====
   const hamburger = document.getElementById('hamburger');
   const navLinks = document.getElementById('navLinks');
 
@@ -168,7 +188,7 @@ document.addEventListener('DOMContentLoaded', function() {
     hamburger.classList.toggle('active');
   });
 
-  // ===== 平滑滚动 =====
+  // ===== Smooth Scroll =====
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
       e.preventDefault();
@@ -189,7 +209,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
-  // ===== 数字动画 =====
+  // ===== Number Animation =====
   const statNumbers = document.querySelectorAll('.stat-number');
   const statsObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -206,29 +226,32 @@ document.addEventListener('DOMContentLoaded', function() {
   function animateNumber(element, target) {
     let current = 0;
     const increment = target / 60;
-    const duration = 1500;
-    const stepTime = duration / 60;
+    const stepTime = 1500 / 60;
 
     const timer = setInterval(() => {
       current += increment;
       if (current >= target) {
-        element.textContent = target;
+        element.textContent = '>' + target;
         clearInterval(timer);
       } else {
-        element.textContent = Math.floor(current);
+        element.textContent = '>' + Math.floor(current);
       }
     }, stepTime);
   }
 
-  // ===== 滚动动画 =====
-  const revealElements = document.querySelectorAll('.section-header, .tech-card, .project-card, .news-card, .stat-item, .about-content > *, .contact-grid > *, .visual-box, .visual-stats');
+  // ===== Scroll Reveal =====
+  const revealElements = document.querySelectorAll(
+    '.section-header, .tech-card, .project-card, .news-card, ' +
+    '.stat-item, .about-content > *, .contact-grid > *, ' +
+    '.visual-box, .visual-stats, .partner-item'
+  );
 
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry, index) => {
       if (entry.isIntersecting) {
         setTimeout(() => {
           entry.target.classList.add('reveal', 'visible');
-        }, index * 80);
+        }, index * 60);
         revealObserver.unobserve(entry.target);
       }
     });
@@ -239,7 +262,7 @@ document.addEventListener('DOMContentLoaded', function() {
     revealObserver.observe(el);
   });
 
-  // ===== 导航链接激活状态 =====
+  // ===== Nav Active State =====
   const sections = document.querySelectorAll('section[id]');
   const navItems = document.querySelectorAll('.nav-links a');
 
@@ -260,27 +283,27 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
-  // ===== 表单提交 =====
+  // ===== Form Submit =====
   const contactForm = document.getElementById('contactForm');
   if (contactForm) {
     contactForm.addEventListener('submit', function(e) {
       e.preventDefault();
-
-      // 按钮动画
       const btn = this.querySelector('button[type="submit"]');
-      const originalText = btn.innerHTML;
-      btn.innerHTML = '<span>✓ 提交成功！</span>';
-      btn.style.background = 'linear-gradient(135deg, #22C55E, #10B981)';
+      const originalText = btn.textContent;
+      btn.textContent = '// SUBMITTED';
+      btn.style.borderColor = '#00D4AA';
+      btn.style.color = '#00D4AA';
 
       setTimeout(() => {
-        btn.innerHTML = originalText;
-        btn.style.background = '';
+        btn.textContent = originalText;
+        btn.style.borderColor = '';
+        btn.style.color = '';
         contactForm.reset();
       }, 2500);
     });
   }
 
-  // ===== 回到顶部 =====
+  // ===== Back to Top =====
   const backToTopBtn = document.getElementById('backToTop');
 
   window.addEventListener('scroll', function() {
@@ -298,9 +321,8 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
-  // ===== 控制台欢迎信息 =====
-  console.log('%c🌿 中煌环保科技有限公司', 'font-size: 24px; font-weight: bold; color: #0891B2;');
-  console.log('%c♻️ 中国以废治废的大生态链缔造者', 'font-size: 14px; color: #22C55E;');
-  console.log('%c💚 欢迎访问我们的网站！', 'font-size: 12px; color: #64748B;');
+  // ===== Console =====
+  console.log('%c[ZHONGHUANG ECO-TECH]', 'font-family: monospace; font-size: 16px; color: #00D4AA;');
+  console.log('%c[SYSTEM] Initialized successfully.', 'font-family: monospace; color: #8899AA;');
 
 });
